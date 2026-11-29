@@ -5,7 +5,7 @@
 window.LR_CONFIG = {
 
   /* ---- the one required value ---- */
-  API_URL: 'https://script.google.com/macros/s/AKfycbzPG_tZ1clC4H-hQ1zlRvQzPjFyAtjeyd6GRY80ycXhDuz_gsbBR3pnOWNfFT-p-OCU/exec',
+  API_URL: 'https://script.google.com/macros/s/AKfycbxPCRKqcd52YQ9uIxkN17JtngqqHGRWv41e7MmN_Vbr3IP96L-DtM9--Xdyda3qqw8k/exec',
 
   /* ---- links ---- */
   TICKET_URL: 'https://boxoniablueprintsmepro.sme.pro/events/love-racket',       // the real ticket link. Empty = the Get tickets buttons scroll to #tickets instead
