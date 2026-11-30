@@ -73,7 +73,7 @@ window.LR = (function () {
       '<div class="fnav">' + l + '</div>' +
       '<p>' + C.EVENT.date + ' · ' + C.EVENT.venue + ' · Doors ' + C.EVENT.doors + '</p>' +
       '<p style="margin-top:6px">A Boxonia Blueprint experience. Event managed by Downtown Promotions.</p>' +
-      '<p>Boxonia HQ: <a href="mailto:HQ@boxonia.com">HQ@boxonia.com</a></p>' +
+      '<p>Boxonia HQ: <a href="mailto:HQ@boxonia.com">HQ@boxonia.com</a> · <a href="tel:+2349034761379">+234 903 476 1379</a></p>' +
       '<div class="fl"><a href="mailto:' + C.EVENT.email + '">' + C.EVENT.email + '</a>' +
       '<a href="' + B + 'privacy/index.html">Privacy</a>' +
       '<a href="' + B + 'index.html#series">The Risk of You</a>' + social() + '</div>';
