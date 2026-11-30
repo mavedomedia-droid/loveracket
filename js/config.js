@@ -7,8 +7,14 @@ window.LR_CONFIG = {
   /* ---- the one required value ---- */
   API_URL: 'https://script.google.com/macros/s/AKfycbxPCRKqcd52YQ9uIxkN17JtngqqHGRWv41e7MmN_Vbr3IP96L-DtM9--Xdyda3qqw8k/exec',
 
-  /* ---- links ---- */
-  TICKET_URL: 'https://boxoniablueprintsmepro.sme.pro/events/love-racket',       // the real ticket link. Empty = the Get tickets buttons scroll to #tickets instead
+  /* ---- links ----
+     TICKET_URL here only changes the WEBSITE. The EMAILS read their own
+     TICKET_URL from Apps Script > Project Settings > Script properties.
+     Set it in both places or every email keeps pointing at /#tickets. */
+  TICKET_URL: 'https://boxoniablueprintsmepro.sme.pro/events/love-racket',
+
+  /* theriskofyou.co is not registered yet, so this is a dead link until it
+     is. Set it to '' to hide the Watch the series buttons in the meantime. */
   TROY_URL:   'https://theriskofyou.co/?utm_source=loveracket&utm_medium=site&utm_campaign=cross',
 
   /* ---- the event. Must match CFG.LR_CUTOFF and CFG.LR_EVENT in Code.gs ---- */
@@ -26,8 +32,8 @@ window.LR_CONFIG = {
 
   /* ---- social, shown in the footer. Leave a value empty to hide that icon ---- */
   SOCIAL: {
-    instagram: '',
-    tiktok:    '',
+    instagram: 'https://www.instagram.com/love.racket/',
+    tiktok:    'https://www.tiktok.com/@love.racket',
     x:         ''
   },
 
