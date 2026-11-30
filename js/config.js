@@ -17,7 +17,7 @@ window.LR_CONFIG = {
     date:  '29 December 2026',
     venue: "Queen's Park, Lagos",
     doors: 'From 2PM',
-    email: 'info@loveracket.com'
+    email: 'info@loveracket.co'
   },
 
   /* ---- tracking ---- */
