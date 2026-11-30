@@ -72,7 +72,7 @@ window.LR = (function () {
     return '<img class="lgf" alt="Love Racket" src="' + C.LOGO + '">' +
       '<div class="fnav">' + l + '</div>' +
       '<p>' + C.EVENT.date + ' · ' + C.EVENT.venue + ' · Doors ' + C.EVENT.doors + '</p>' +
-      '<p style="margin-top:6px">A Boxonia Blueprint experience. Event management by Downtown Promotions.</p>' +
+      '<p style="margin-top:6px">A Boxonia Blueprint experience. Event managed by Downtown Promotions.</p>' +
       '<div class="fl"><a href="mailto:' + C.EVENT.email + '">' + C.EVENT.email + '</a>' +
       '<a href="' + B + 'privacy/index.html">Privacy</a>' +
       '<a href="' + B + 'index.html#series">The Risk of You</a>' + social() + '</div>';
@@ -110,11 +110,19 @@ window.LR = (function () {
     f.addEventListener('submit', function (e) {
       e.preventDefault();
       var em = f.email, v = em.value.trim();
+      /* location.pathname alone writes "/" into the sheet, which tells
+         nobody anything. Write where the signup came from instead. */
+      function srcLabel_() {
+        var p = location.pathname || '/';
+        if (p.indexOf('/play') > -1) return 'newsletter: play page';
+        if (p === '/' || /index\.html$/.test(p)) return 'newsletter: homepage';
+        return 'newsletter: ' + p;
+      }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) { em.style.borderColor = 'var(--red)'; em.focus(); return; }
       if (f.company && f.company.value) return;           // honeypot
       em.style.borderColor = '';
       var btn = f.querySelector('button'); btn.disabled = true; btn.textContent = 'Sending';
-      var payload = { action: 'signup', email: v.toLowerCase(), cross: !!(f.cross && f.cross.checked), src: location.pathname };
+      var payload = { action: 'signup', email: v.toLowerCase(), cross: !!(f.cross && f.cross.checked), src: srcLabel_() };
       var done = function () {
         btn.disabled = false; btn.textContent = 'Keep me posted'; f.reset();
         track('Signup', '/signed-up/');
