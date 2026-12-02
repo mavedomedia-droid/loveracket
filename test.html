@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ticket frame test</title>
+<style>
+  :root{color-scheme:dark}
+  body{margin:0;background:#0B0C12;color:#fff;font-family:Verdana,system-ui,sans-serif}
+  .wrap{max-width:1000px;margin:0 auto;padding:24px 16px 48px}
+  h1{font-size:20px;margin:0 0 6px}
+  p{margin:0 0 18px;color:rgba(255,255,255,.7);font-size:14px;line-height:1.5}
+  a.btn{display:inline-block;background:#E74599;color:#fff;text-decoration:none;padding:12px 22px;border-radius:999px;font-size:15px}
+  iframe{display:block;width:100%;min-height:760px;border:0;border-radius:12px;margin-top:22px;background:#fff}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Love Racket ticket frame test</h1>
+    <p>If the ticket page appears below, framing works. If it stays blank, the page is refusing to be framed and we fall back to the button.</p>
+    <a class="btn" href="https://boxoniablueprintsmepro.sme.pro/events/love-racket" target="_blank" rel="noopener">Get tickets</a>
+    <iframe
+      src="https://boxoniablueprintsmepro.sme.pro/events/love-racket"
+      title="Love Racket tickets"
+      loading="lazy"
+      allow="payment"></iframe>
+  </div>
+</body>
+</html>
