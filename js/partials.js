@@ -79,13 +79,55 @@ window.LR = (function () {
       '<a href="' + B + 'index.html#series">The Risk of You</a>' + social() + '</div>';
   }
 
+  /* ---- the ticket panel ---- */
+  var tixwrap = null;
+
+  function openTickets(url) {
+    try {
+      if (!tixwrap) {
+        tixwrap = document.createElement('div');
+        tixwrap.className = 'tixwrap';
+        tixwrap.innerHTML =
+          '<div class="tixbox" role="dialog" aria-modal="true" aria-label="Tickets">' +
+            '<div class="tixbar"><a href="' + url + '" target="_blank" rel="noopener">Open in a new tab</a>' +
+            '<button class="tixclose" type="button" aria-label="Close">&times;</button></div>' +
+            '<iframe title="Love Racket tickets" allow="payment"></iframe>' +
+          '</div>';
+        document.body.appendChild(tixwrap);
+        tixwrap.addEventListener('click', function (e) {
+          if (e.target === tixwrap || e.target.className === 'tixclose') closeTickets();
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') closeTickets();
+        });
+      }
+      var f = tixwrap.querySelector('iframe');
+      if (f.getAttribute('src') !== url) f.setAttribute('src', url);
+      tixwrap.classList.add('on');
+      document.body.classList.add('tixopen');
+      return true;
+    } catch (err) { return false; }
+  }
+
+  function closeTickets() {
+    if (!tixwrap) return;
+    tixwrap.classList.remove('on');
+    document.body.classList.remove('tixopen');
+  }
+
   function mount() {
     var n = document.getElementById('nav'), f = document.getElementById('foot');
     if (n) n.innerHTML = navHTML();
     if (f) f.innerHTML = footHTML();
     document.querySelectorAll('.tix-link').forEach(function (a) {
       a.href = C.TICKET_URL || (B + 'index.html#tickets');
-      a.addEventListener('click', function () { track('TicketClick', '/out/tickets'); });
+      a.addEventListener('click', function (e) {
+        track('TicketClick', '/out/tickets');
+        /* open the ticket page in a panel. If anything is missing the link
+           still works on its own, so nobody is left without a way to buy. */
+        if (!C.TICKET_URL || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+        if (openTickets(C.TICKET_URL)) e.preventDefault();
+      });
     });
     document.querySelectorAll('.troy-link').forEach(function (a) {
       a.href = C.TROY_URL;
