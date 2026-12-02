@@ -533,3 +533,12 @@ footer .lgf{height:30px;width:auto;margin:0 auto 14px;display:block;opacity:.85}
 .tixclose{appearance:none;border:0;background:transparent;color:#fff;font-size:24px;line-height:1;cursor:pointer;padding:4px 10px}
 body.tixopen{overflow:hidden}
 @media(max-width:600px){.tixwrap{padding:0}.tixbox{height:100%;max-width:none;border-radius:0}}
+
+/* black base, white nav with blue links. The hero keeps the live purple and
+   the pink logo; everything below it goes black rather than blue. */
+:root{--yellow:#FFA6D6;--yellowd:#A9105A;--bg:#0B0C12;--bg2:#161A26}
+html,body{background:#0B0C12}
+.nav{background:rgba(255,255,255,.96)!important}
+.nav .navlinks a{color:#0B2470!important}
+.nav .navlinks a:hover{color:#E74599!important}
+.nav .btn{background:#0B2470!important;color:#fff!important;text-decoration:none!important}
