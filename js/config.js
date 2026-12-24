@@ -18,10 +18,10 @@ window.LR_CONFIG = {
   TROY_URL:   'https://theriskofyou.co/?utm_source=loveracket&utm_medium=site&utm_campaign=cross',
 
   /* ---- the event. Must match CFG.LR_CUTOFF and CFG.LR_EVENT in Code.gs ---- */
-  CUTOFF: '2026-12-27T12:00:00+01:00',   // leaderboard closes
+  CUTOFF: '2027-02-11T12:00:00+01:00',   // leaderboard closes
   EVENT: {
-    date:  '29 December 2026',
-    venue: "Queen's Park, Lagos",
+    date:  '13 February 2027',
+    venue: "Queen's Park Centre, Victoria Island",
     doors: 'From 2PM',
     email: 'info@loveracket.co'
   },
